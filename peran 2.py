@@ -14,11 +14,13 @@ def tentukan_predikat(nilai_akhir):
         return "B"
     elif nilai_akhir >=60:
         return "C"
-    else:
+    elif nilai_akhir >=50:
         return "D"
+    else:
+        return "E"
 
 def status_kelulusan(nilai_akhir):
     if nilai_akhir >= KKM:
-        return "lulus"
+        return "Lulus"
     else:
-        return "tidak lulus"
+        return "Tidak Lulus"
