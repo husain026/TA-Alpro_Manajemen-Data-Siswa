@@ -7,7 +7,14 @@ def tambah_data():
     while True:
         print("\n--- MASUKAN DATA ---")
         nama = input("Nama  : ")
+        nim = input ("nim : ")
         kelas = input("Kelas : ")
+        tugas = input ("masukan nilai tugas")
+        uts = input ("masukan nilai uts")
+        nilai_akhir = input("masukan nilai akhir :")
+
+
+
 
        
         while True:
@@ -17,7 +24,15 @@ def tambah_data():
             except ValueError:
                 print("Nilai harus angka!")
 
-        data_siswa.append({"nama": nama, "kelas": kelas, "nilai": nilai})
+        data_siswa.append({
+    "nama": nama,
+    "kelas": kelas,
+    "nim": nim,
+    "tugas": tugas,
+    "uts": uts,
+    "nilai_akhir": nilai_akhir
+})
+
         print("Data berhasil disimpan.")
 
         print("\n1. Tambah data lagi")
