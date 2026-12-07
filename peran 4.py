@@ -1,4 +1,6 @@
 # ===== BAGIAN PERAN 4 —: ekspor CSV =====
+import csv
+
 def simpan_csv():
     nama_file = input("Nama file untuk menyimpan (cth: nilai.csv): ").strip()
     try:
