@@ -1,10 +1,10 @@
-BOBOT_TUGAS = 0.3
-BOBOT_UTS = 0.3
-BOBOT_UAS = 0.4
-KKM = 60
+bobot_tugas = 0.3
+bobot_uts = 0.3
+bobot_uas = 0.4
+kkm = 60
 
 def hitung_nilai_akhir(tugas, uts, uas):
-    nilai_akhir = (tugas*BOBOT_TUGAS) + (uts*BOBOT_UTS) + (uas*BOBOT_UAS)
+    nilai_akhir = (tugas*bobot_tugas) + (uts*bobot_uts) + (uas*bobot_uas)
     return nilai_akhir
 
 def tentukan_predikat(nilai_akhir):
@@ -20,7 +20,7 @@ def tentukan_predikat(nilai_akhir):
         return "E"
 
 def status_kelulusan(nilai_akhir):
-    if nilai_akhir >= KKM:
+    if nilai_akhir >= kkm:
         return "Lulus"
     else:
         return "Tidak Lulus"
