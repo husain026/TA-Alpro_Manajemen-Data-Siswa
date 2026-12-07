@@ -31,21 +31,15 @@ def statistik_kelas(data):
     print(f"Lulus             : {jumlah_lulus} siswa")
     print(f"Tidak lulus       : {len(data) - jumlah_lulus} siswa")
 
-
-#fungsi untuk menghitung statistik peringkat kelas
-def statistik_peringkat_kelas(data):
-    total_siswa = len(data)
-    total_nilai = sum(siswa['nilai'] for siswa in data)
-    rata_rata_nilai = total_nilai / total_siswa if total_siswa > 0 else 0
-
-    peringkat = sorted(data, key=lambda x: x['nilai'], reverse=True)
-    
-    return {
-        'total_siswa': total_siswa,
-        'total_nilai': total_nilai,
-        'rata_rata_nilai': rata_rata_nilai,
-        'peringkat': peringkat
-    }
+#fungsi untuk mengurutkan data berdasarkan nilai (bubble sort, menurun)
+def bubble_sort_nilai(daftar):
+    data = daftar[:]
+    n = len(data)
+    for i in range(n - 1):
+        for j in range(n - 1 - i):
+            if data[j]["nilai_akhir"] < data[j + 1]["nilai_akhir"]:
+                data[j], data[j + 1] = data[j + 1], data[j]
+    return data
 
 #fungsi untuk mengurutkan data berdasarkan nama 
 def bubble_sort_nama(daftar):
@@ -56,7 +50,19 @@ def bubble_sort_nama(daftar):
                 daftar[j], daftar[j + 1] = daftar[j + 1], daftar[j]
     return daftar
 
-#fungsi untuk mengurutkan data berdasarkan nilai
+#fungsi untuk menampilkan peringkat kelas
+def tampilkan_ranking(data):
+    if not data:
+        print("\nBelum ada data.")
+        return
+    urut = bubble_sort_nilai(data)
+    print("\n===== PERINGKAT KELAS =====")
+    print(f"{'No':<4}{'NIS':<10}{'Nama':<20}{'Nilai Akhir':<12}{'Predikat':<9}Status")
+    for i, s in enumerate(urut, 1):
+        print(f"{i:<4}{s['nis']:<10}{s['nama']:<20}{s['nilai_akhir']:<12.2f}{s['predikat']:<9}{s['status']}")
+
+
+#fungsi untuk mencari data berdasarkan NIM
 def cari_data(kata):
     kata = kata.strip().lower()
     if not kata:
@@ -65,7 +71,7 @@ def cari_data(kata):
 
     ditemukan = []
     for siswa in data_siswa:
-        if siswa["nis"].lower() == kata or kata in siswa["nama"].lower():
+        if siswa["nim"].lower() == kata or kata in siswa["nama"].lower():
             ditemukan.append(siswa)
             print(siswa)
 
