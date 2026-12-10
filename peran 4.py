@@ -1,15 +1,17 @@
-# ===== BAGIAN PERAN 4 —: ekspor CSV =====
-import csv
+# ===== BAGIAN PERAN 4 —: ekspor TXT =====
+def simpan_txt():
+    if not data_siswa:
+        print("Belum ada data untuk disimpan.")
+        return
 
-def simpan_csv():
-    nama_file = input("Nama file untuk menyimpan (cth: nilai.csv): ").strip()
+    nama_file = input("Nama file untuk menyimpan (cth: nilai.txt): ").strip()
     try:
-        with open(nama_file, "w", newline="") as f:
-            writer = csv.writer(f)
-            writer.writerow(["nim", "nama", "tugas", "uts", "uas", "nilai_akhir", "predikat", "status"])
+        with open(nama_file, "w") as f:
             for s in data_siswa:
-                writer.writerow([s["nim"], s["nama"], s["tugas"], s["uts"], s["uas"],
-                                 s["nilai_akhir"], s["predikat"], s["status"]])
+                f.write(f"NIM: {s['nim']} | Nama: {s['nama']} | Kelas: {s['kelas']} | "
+                        f"Tugas: {s['tugas']} | UTS: {s['uts']} | UAS: {s['uas']} | "
+                        f"Nilai Akhir: {round(s['nilai_akhir'], 2)} | "
+                        f"Predikat: {s['predikat']} | Status: {s['status']}\n")
         print(f"{len(data_siswa)} data berhasil disimpan ke {nama_file}")
     except OSError as e:
         print(f"Gagal menyimpan file: {e}")
