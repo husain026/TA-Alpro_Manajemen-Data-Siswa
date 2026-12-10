@@ -1,29 +1,24 @@
-
+#predikat satria
 BOBOT = {"tugas": 0.3, "uts": 0.3, "uas": 0.4}
 KKM = 60
 BATAS_PREDIKAT = [(85, "A"), (70, "B"), (60, "C"), (50, "D")] 
-KOLOM_CSV = ["nim", "nama", "kelas", "tugas", "uts", "uas",
+KOLOM_TXT = ["nim", "nama", "kelas", "tugas", "uts", "uas",
              "nilai_akhir", "predikat", "status"]
 
 data_siswa = []
 
-# ===== PERHITUNGAN NILAI =====
+# ===== PERHITUNGAN NILAI ===== amris
 def hitung_nilai_akhir(tugas, uts, uas):
     return tugas * BOBOT["tugas"] + uts * BOBOT["uts"] + uas * BOBOT["uas"]
-
-
 def tentukan_predikat(nilai):
     for batas, huruf in BATAS_PREDIKAT:
         if nilai >= batas:
             return huruf
     return "E"
-
-
 def status_kelulusan(nilai):
     return "Lulus" if nilai >= KKM else "Tidak Lulus"
 
-
-# ===== INPUT =====
+# ===== INPUT ===== satria
 def input_angka(pesan):
     """Minta angka 0-100, ulangi sampai valid."""
     while True:
@@ -63,7 +58,7 @@ def tambah_data():
             break
 
 
-# ===== TAMPIL DATA =====
+# ===== TAMPIL DATA ===== amris
 def tampilkan_data(data, judul="DATA SISWA"):
     if not data:
         print("Belum ada data.")
@@ -77,7 +72,7 @@ def tampilkan_data(data, judul="DATA SISWA"):
         print("-" * 30)
 
 
-# ===== STATISTIK =====
+# ===== STATISTIK ===== amris
 def statistik_kelas(data):
     rata_rata = total / len(data)
     print("\n===== STATISTIK KELAS =====")
@@ -99,7 +94,7 @@ def statistik_kelas(data):
             jumlah_lulus += 1
 
 
-# ===== SORTING & SEARCHING =====
+# ===== SORTING & SEARCHING ===== husein
 def bubble_sort(daftar, kunci, menurun=False):
     """Urutkan salinan daftar berdasarkan fungsi kunci (bubble sort)."""
     data = daftar[:]
@@ -124,7 +119,6 @@ def tampilkan_urut_nama():
     print("\n===== DATA SISWA (URUT NAMA) =====")
     tampilkan_data(urut)
 
-
 def cari_data():
     kata = input("Masukkan nim atau nama: ").strip().lower()
     if not kata:
@@ -141,7 +135,7 @@ def cari_data():
     tampilkan_data(ketemu)
 
 
-# ===== EKSPOR txt =====
+# ===== EKSPOR txt ===== risky pler
 def simpan_txt():
     if not data_siswa:
         print("Belum ada data untuk disimpan.")
@@ -160,7 +154,7 @@ def simpan_txt():
         print(f"Gagal menyimpan file: {e}")
 
 
-# ===== MENU =====
+# ===== MENU ===== bagian satria
 
 def tampil_menu():
     print("\n===== MENU UTAMA =====")
