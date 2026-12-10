@@ -1,6 +1,4 @@
 
-
-
 BOBOT = {"tugas": 0.3, "uts": 0.3, "uas": 0.4}
 KKM = 60
 BATAS_PREDIKAT = [(85, "A"), (70, "B"), (60, "C"), (50, "D")] 
@@ -8,7 +6,6 @@ KOLOM_CSV = ["nim", "nama", "kelas", "tugas", "uts", "uas",
              "nilai_akhir", "predikat", "status"]
 
 data_siswa = []
-
 
 # ===== PERHITUNGAN NILAI =====
 def hitung_nilai_akhir(tugas, uts, uas):
@@ -73,7 +70,7 @@ def tampilkan_data(data, judul="DATA SISWA"):
         return
     print("\n===== DATA SISWA =====")
     for s in data:
-        print("NIS:", s["nis"])
+        print("nim:", s["nim"])
         print("Nama:", s["nama"])
         print("Tugas:", s["tugas"], "| UTS:", s["uts"], "| UAS:", s["uas"])
         print("Nilai Akhir:", s["nilai_akhir"], "| Predikat:", s["predikat"], "| Status:", s["status"])
@@ -82,14 +79,14 @@ def tampilkan_data(data, judul="DATA SISWA"):
 
 # ===== STATISTIK =====
 def statistik_kelas(data):
-    if not data:
-        print("\nBelum ada data untuk dihitung statistiknya.")
-        return
-
-    total = 0
-    tertinggi = data[0]
-    terendah = data[0]
-    jumlah_lulus = 0
+    rata_rata = total / len(data)
+    print("\n===== STATISTIK KELAS =====")
+    print("Jumlah siswa    :", len(data))
+    print("Rata-rata kelas :", round(rata_rata, 2))
+    print("Nilai tertinggi :", tertinggi["nilai_akhir"], "(", tertinggi["nama"], ")")
+    print("Nilai terendah  :", terendah["nilai_akhir"], "(", terendah["nama"], ")")
+    print("Lulus           :", jumlah_lulus, "siswa")
+    print("Tidak lulus     :", len(data) - jumlah_lulus, "siswa")
 
     for siswa in data:
         nilai = siswa["nilai_akhir"]
@@ -117,25 +114,25 @@ def bubble_sort(daftar, kunci, menurun=False):
 
 
 def tampilkan_ranking():
-    urut = bubble_sort_nilai(data_siswa)
+    urut = bubble_sort(data_siswa)
     print("\n===== PERINGKAT KELAS =====")
     tampilkan_data(urut)
 
 
 def tampilkan_urut_nama():
-    urut = bubble_sort_nama(data_siswa)
+    urut = bubble_sort(data_siswa)
     print("\n===== DATA SISWA (URUT NAMA) =====")
     tampilkan_data(urut)
 
 
 def cari_data():
-    kata = input("Masukkan NIS atau nama: ").strip().lower()
+    kata = input("Masukkan nim atau nama: ").strip().lower()
     if not kata:
         print("Kata pencarian tidak boleh kosong.")
         return
     ketemu = []
     for s in data_siswa:
-        if kata in s["nis"].lower() or kata in s["nama"].lower():
+        if kata in s["nim"].lower() or kata in s["nama"].lower():
             ketemu.append(s)
     if not ketemu:
         print("Data tidak ditemukan.")
@@ -144,7 +141,7 @@ def cari_data():
     tampilkan_data(ketemu)
 
 
-# ===== EKSPOR CSV =====
+# ===== EKSPOR txt =====
 def simpan_txt():
     if not data_siswa:
         print("Belum ada data untuk disimpan.")
@@ -169,7 +166,7 @@ def tampil_menu():
     print("\n===== MENU UTAMA =====")
     print("1. Tambah data      5. Urut nama")
     print("2. Tampilkan data   6. Cari data")
-    print("3. Statistik kelas  7. Simpan CSV")
+    print("3. Statistik kelas  7. Simpan file txt")
     print("4. Peringkat kelas  0. Keluar")
 
 
@@ -181,17 +178,17 @@ def menu():
         if pilihan == "1":
             tambah_data()
         elif pilihan == "2":
-           tampilkan_data
+           tampilkan_data(data_siswa)
         elif pilihan == "3":
-            statistik_kelas
+            statistik_kelas(data_siswa)
         elif pilihan == "4":
-            tampilkan_ranking
+            tampilkan_ranking()
         elif pilihan == "5":
             tampilkan_urut_nama
         elif pilihan == "6":
-            cari_data
+            cari_data()
         elif pilihan == "7":
-            simpan_csv
+            simpan_txt()
         elif pilihan == "0":
             print("Terima kasih, program selesai.")
             break

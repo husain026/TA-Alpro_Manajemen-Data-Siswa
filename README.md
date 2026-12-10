@@ -18,12 +18,12 @@ Universitas Tiga Serangkai.
 
 ## Fitur
 
-1. Tambah data siswa (NIS, nama, nilai tugas, UTS, UAS)
+1. Tambah data siswa (nim, nama, nilai tugas, UTS, UAS)
 2. Tampilkan semua data siswa
 3. Statistik kelas (rata-rata, nilai tertinggi/terendah, jumlah lulus/tidak lulus)
 4. Peringkat kelas (diurutkan berdasarkan nilai akhir, tertinggi ke terendah)
 5. Urutkan data berdasarkan nama (A–Z)
-6. Cari data siswa berdasarkan NIS atau nama
+6. Cari data siswa berdasarkan nim atau nama
 7. Simpan data ke file CSV
 
 ## Ketentuan Penilaian

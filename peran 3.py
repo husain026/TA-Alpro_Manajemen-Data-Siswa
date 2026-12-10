@@ -57,9 +57,9 @@ def tampilkan_ranking(data):
         return
     urut = bubble_sort_nilai(data)
     print("\n===== PERINGKAT KELAS =====")
-    print(f"{'No':<4}{'NIS':<10}{'Nama':<20}{'Nilai Akhir':<12}{'Predikat':<9}Status")
+    print(f"{'No':<4}{'nim':<10}{'Nama':<20}{'Nilai Akhir':<12}{'Predikat':<9}Status")
     for i, s in enumerate(urut, 1):
-        print(f"{i:<4}{s['nis']:<10}{s['nama']:<20}{s['nilai_akhir']:<12.2f}{s['predikat']:<9}{s['status']}")
+        print(f"{i:<4}{s['nim']:<10}{s['nama']:<20}{s['nilai_akhir']:<12.2f}{s['predikat']:<9}{s['status']}")
 
 
 #fungsi untuk mencari data berdasarkan NIM
