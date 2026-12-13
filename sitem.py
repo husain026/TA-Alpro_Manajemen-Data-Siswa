@@ -1,43 +1,52 @@
 #predikat satria
 BOBOT = {"tugas": 0.3, "uts": 0.3, "uas": 0.4}
 KKM = 60
-BATAS_PREDIKAT = [(85, "A"), (70, "B"), (60, "C"), (50, "D")] 
-KOLOM_TXT = ["nim", "nama", "kelas", "tugas", "uts", "uas",
-             "nilai_akhir", "predikat", "status"]
+BATAS_PREDIKAT = [(85, "A"), (70, "B"), (60, "C"), (50, "D")]
 
 data_siswa = []
-
 # ===== PERHITUNGAN NILAI ===== amris
 def hitung_nilai_akhir(tugas, uts, uas):
     return tugas * BOBOT["tugas"] + uts * BOBOT["uts"] + uas * BOBOT["uas"]
+
 def tentukan_predikat(nilai):
     for batas, huruf in BATAS_PREDIKAT:
         if nilai >= batas:
             return huruf
     return "E"
+
 def status_kelulusan(nilai):
     return "Lulus" if nilai >= KKM else "Tidak Lulus"
 
 # ===== INPUT ===== satria
 def input_angka(pesan):
-    """Minta angka 0-100, ulangi sampai valid."""
     while True:
         try:
             angka = float(input(pesan))
+            if 0 <= angka <= 100:
+                return angka
+            print("Nilai harus antara 0 sampai 100!")
         except ValueError:
             print("Nilai harus angka!")
-            continue
-        if 0 <= angka <= 100:
-            return angka
-        print("Nilai harus antara 0 sampai 100!")
-
-
+def input_teks(pesan):
+    teks = input(pesan)
+    while teks == "":
+        print("Isian tidak boleh kosong!")
+        teks = input(pesan)
+    return teks
+def nim_sudah_ada(nim):
+    for s in data_siswa:
+        if s["nim"] == nim:
+            return True
+    return False
 def tambah_data():
     while True:
-        print("\n--- MASUKAN DATA ---")
-        nama = input("Nama        : ")
-        nim = input("NIM         : ")
-        kelas = input("Kelas       : ")
+        print("\n--- MASUKKAN DATA ---")
+        nama = input_teks("Nama        : ")
+        nim = input_teks("NIM         : ")
+        while nim_sudah_ada(nim):
+            print("NIM sudah terdaftar, gunakan NIM lain!")
+            nim = input_teks("NIM         : ")
+        kelas = input_teks("Kelas       : ")
         tugas = input_angka("Nilai tugas : ")
         uts = input_angka("Nilai UTS   : ")
         uas = input_angka("Nilai UAS   : ")
@@ -57,22 +66,22 @@ def tambah_data():
         if input("Pilih: ") != "1":
             break
 
-
 # ===== TAMPIL DATA ===== amris
 def tampilkan_data(data, judul="DATA SISWA"):
     if not data:
         print("Belum ada data.")
         return
-    print("\n===== DATA SISWA =====")
+    print(f"\n===== {judul} =====")
     for s in data:
-        print("nim:", s["nim"])
+        print("NIM:", s["nim"])
         print("Nama:", s["nama"])
+        print("Kelas:", s["kelas"])
         print("Tugas:", s["tugas"], "| UTS:", s["uts"], "| UAS:", s["uas"])
-        print("Nilai Akhir:", s["nilai_akhir"], "| Predikat:", s["predikat"], "| Status:", s["status"])
+        print("Nilai Akhir:", round(s["nilai_akhir"], 2),
+              "| Predikat:", s["predikat"], "| Status:", s["status"])
         print("-" * 30)
- 
 
-# ===== STATISTIK ===== husein
+# ===== STATISTIK ===== amris
 def statistik_kelas(data):
     if not data:
         print("Belum ada data.")
@@ -102,7 +111,6 @@ def statistik_kelas(data):
     print("Lulus           :", jumlah_lulus, "siswa")
     print("Tidak lulus     :", len(data) - jumlah_lulus, "siswa")
 
-
 # ===== SORTING & SEARCHING ===== husein
 def bubble_sort(daftar, kunci, menurun=False):
     """Urutkan salinan daftar berdasarkan fungsi kunci (bubble sort)."""
@@ -116,28 +124,16 @@ def bubble_sort(daftar, kunci, menurun=False):
                 data[j], data[j + 1] = data[j + 1], data[j]
     return data
 
-def ambil_nilai(s):
-    return s["nilai_akhir"]
-
-
-def ambil_nama(s):
-    return s["nama"].lower()
-
-
 def tampilkan_ranking():
-    urut = bubble_sort(data_siswa, ambil_nilai, menurun=True)
-    print("\n===== PERINGKAT KELAS =====")
-    tampilkan_data(urut)
-
+    urut = bubble_sort(data_siswa, lambda s: s["nilai_akhir"], menurun=True)
+    tampilkan_data(urut, "PERINGKAT KELAS")
 
 def tampilkan_urut_nama():
-    urut = bubble_sort(data_siswa, ambil_nama)
-    print("\n===== DATA SISWA (URUT NAMA) =====")
-    tampilkan_data(urut)
-
+    urut = bubble_sort(data_siswa, lambda s: s["nama"].lower())
+    tampilkan_data(urut, "DATA SISWA (URUT NAMA)")
 
 def cari_data():
-    kata = input("Masukkan nim atau nama: ").strip().lower()
+    kata = input("Masukkan NIM atau nama: ").strip().lower()
     if not kata:
         print("Kata pencarian tidak boleh kosong.")
         return
@@ -148,9 +144,7 @@ def cari_data():
     if not ketemu:
         print("Data tidak ditemukan.")
         return
-    print("\n===== HASIL PENCARIAN =====")
-    tampilkan_data(ketemu)
-
+    tampilkan_data(ketemu, "HASIL PENCARIAN")
 
 # ===== EKSPOR txt ===== risky pler
 def simpan_txt():
@@ -159,8 +153,11 @@ def simpan_txt():
         return
 
     nama_file = input("Nama file untuk menyimpan (cth: nilai.txt): ").strip()
+    if not nama_file:
+        print("Nama file tidak boleh kosong.")
+        return
     try:
-        with open(nama_file, "w") as f:
+        with open(nama_file, "w", encoding="utf-8") as f:
             for s in data_siswa:
                 f.write(f"NIM: {s['nim']} | Nama: {s['nama']} | Kelas: {s['kelas']} | "
                         f"Tugas: {s['tugas']} | UTS: {s['uts']} | UAS: {s['uas']} | "
@@ -170,9 +167,7 @@ def simpan_txt():
     except OSError as e:
         print(f"Gagal menyimpan file: {e}")
 
-
 # ===== MENU ===== bagian satria
-
 def tampil_menu():
     print("\n===== MENU UTAMA =====")
     print("1. Tambah data      5. Urut nama")
@@ -180,16 +175,15 @@ def tampil_menu():
     print("3. Statistik kelas  7. Simpan file txt")
     print("4. Peringkat kelas  0. Keluar")
 
-
 def menu():
     while True:
         tampil_menu()
-        pilihan = input("Pilih menu: ")
+        pilihan = input("Pilih menu: ").strip()
 
         if pilihan == "1":
             tambah_data()
         elif pilihan == "2":
-           tampilkan_data(data_siswa)
+            tampilkan_data(data_siswa)
         elif pilihan == "3":
             statistik_kelas(data_siswa)
         elif pilihan == "4":
@@ -205,5 +199,6 @@ def menu():
             break
         else:
             print("Pilihan tidak ada, coba lagi.")
+
 
 menu()

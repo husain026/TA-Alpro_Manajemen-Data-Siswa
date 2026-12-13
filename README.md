@@ -11,10 +11,10 @@ Universitas Tiga Serangkai.
 
 | Peran | Nama | Tugas |
 |-------|------|-------|
-| Ketua / Peran 3 | Ahmad Husain Arrosyid | Statistik kelas, sorting peringkat & searching |
-| Peran 1 | Satria | Deklarasi & input data |
-| Peran 2 | Amris | Kalkulasi nilai akhir, predikat & status kelulusan |
-| Peran 4 | Rizky | Ekspor file CSV & error handling |
+| Ketua / Peran 3 | Ahmad Husain Arrosyid |, sorting peringkat & searching |
+| Peran 1 | Satria | Deklarasi & input data, menu |
+| Peran 2 | Amris | Kalkulasi nilai akhir,status kelulusan dan Statistik kelas |
+| Peran 4 | Rizky | Ekspor file TXT & error handling |
 
 ## Fitur
 
