@@ -1,0 +1,6 @@
+NIM: 11111 | Nama: amris | Kelas: a | Tugas: 70.0 | UTS: 80.0 | UAS: 90.0 | Nilai Akhir: 81.0 | Predikat: B | Status: Lulus
+NIM: 22222 | Nama: risky | Kelas: a | Tugas: 45.0 | UTS: 89.0 | UAS: 54.0 | Nilai Akhir: 61.8 | Predikat: C | Status: Lulus
+NIM: 33333 | Nama: husain | Kelas: a | Tugas: 67.0 | UTS: 32.0 | UAS: 12.0 | Nilai Akhir: 34.5 | Predikat: E | Status: Tidak Lulus
+NIM: 44444 | Nama: satria | Kelas: a | Tugas: 100.0 | UTS: 1.0 | UAS: 32.0 | Nilai Akhir: 43.1 | Predikat: E | Status: Tidak Lulus
+NIM: 55555 | Nama: alok | Kelas: a | Tugas: 76.0 | UTS: 54.0 | UAS: 90.0 | Nilai Akhir: 75.0 | Predikat: B | Status: Lulus
+NIM: 66666 | Nama: keli | Kelas: a | Tugas: 34.0 | UTS: 50.0 | UAS: 87.0 | Nilai Akhir: 60.0 | Predikat: C | Status: Lulus

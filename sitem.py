@@ -116,17 +116,25 @@ def bubble_sort(daftar, kunci, menurun=False):
                 data[j], data[j + 1] = data[j + 1], data[j]
     return data
 
+def ambil_nilai(s):
+    return s["nilai_akhir"]
+
+
+def ambil_nama(s):
+    return s["nama"].lower()
+
 
 def tampilkan_ranking():
-    urut = bubble_sort(data_siswa)
+    urut = bubble_sort(data_siswa, ambil_nilai, menurun=True)
     print("\n===== PERINGKAT KELAS =====")
     tampilkan_data(urut)
 
 
 def tampilkan_urut_nama():
-    urut = bubble_sort(data_siswa)
+    urut = bubble_sort(data_siswa, ambil_nama)
     print("\n===== DATA SISWA (URUT NAMA) =====")
     tampilkan_data(urut)
+
 
 def cari_data():
     kata = input("Masukkan nim atau nama: ").strip().lower()
@@ -187,7 +195,7 @@ def menu():
         elif pilihan == "4":
             tampilkan_ranking()
         elif pilihan == "5":
-            tampilkan_urut_nama
+            tampilkan_urut_nama()
         elif pilihan == "6":
             cari_data()
         elif pilihan == "7":
