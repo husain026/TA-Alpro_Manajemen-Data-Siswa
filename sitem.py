@@ -124,16 +124,34 @@ def bubble_sort(daftar, kunci, menurun=False):
                 data[j], data[j + 1] = data[j + 1], data[j]
     return data
 
-def tampilkan_ranking():
-    urut = bubble_sort(data_siswa, lambda s: s["nilai_akhir"], menurun=True)
-    tampilkan_data(urut, "PERINGKAT KELAS")
+def ambil_nilai(s):
+    return s["nilai_akhir"]
 
-def tampilkan_urut_nama():
-    urut = bubble_sort(data_siswa, lambda s: s["nama"].lower())
-    tampilkan_data(urut, "DATA SISWA (URUT NAMA)")
+def ambil_nama(s):
+    return s["nama"].lower()
+
+def ranking():
+    urut = bubble_sort(data_siswa, ambil_nilai, menurun=True)
+    print("\n===== PERINGKAT KELAS =====")
+    if not urut:
+        print("Belum ada data.")
+        return
+    nomor = 1
+    for s in urut:
+        print(f"{nomor}. {s['nama']} - {s['nilai_akhir']}")
+        nomor += 1
+
+def urut_nama():
+    urut = bubble_sort(data_siswa, ambil_nama)
+    print("\n===== DATA SISWA (URUT NAMA) =====")
+    if not urut:
+        print("Belum ada data.")
+        return
+    for s in urut:
+        print(f"{s['nama']} - {s['kelas']}")
 
 def cari_data():
-    kata = input("Masukkan NIM atau nama: ").strip().lower()
+    kata = input("Masukkan nim atau nama: ").strip().lower()
     if not kata:
         print("Kata pencarian tidak boleh kosong.")
         return
@@ -144,7 +162,8 @@ def cari_data():
     if not ketemu:
         print("Data tidak ditemukan.")
         return
-    tampilkan_data(ketemu, "HASIL PENCARIAN")
+    print("\n===== HASIL PENCARIAN =====")
+    tampilkan_data(ketemu)
 
 # ===== EKSPOR txt ===== risky pler
 def simpan_txt():
@@ -187,9 +206,9 @@ def menu():
         elif pilihan == "3":
             statistik_kelas(data_siswa)
         elif pilihan == "4":
-            tampilkan_ranking()
+            ranking()
         elif pilihan == "5":
-            tampilkan_urut_nama()
+            urut_nama()
         elif pilihan == "6":
             cari_data()
         elif pilihan == "7":
