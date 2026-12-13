@@ -70,9 +70,9 @@ def tampilkan_data(data, judul="DATA SISWA"):
         print("Tugas:", s["tugas"], "| UTS:", s["uts"], "| UAS:", s["uas"])
         print("Nilai Akhir:", s["nilai_akhir"], "| Predikat:", s["predikat"], "| Status:", s["status"])
         print("-" * 30)
+ 
 
-
-# ===== STATISTIK ===== amris
+# ===== STATISTIK ===== husein
 def statistik_kelas(data):
     if not data:
         print("Belum ada data.")
