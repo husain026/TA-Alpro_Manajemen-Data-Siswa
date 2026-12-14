@@ -1,0 +1,4 @@
+NIM: 1111 | Nama: wowok | Kelas: 1 | Tugas: 100.0 | UTS: 100.0 | UAS: 100.0 | Nilai Akhir: 100.0 | Predikat: A | Status: Lulus
+NIM: 2222 | Nama: wiwi | Kelas: 1 | Tugas: 10.0 | UTS: 10.0 | UAS: 10.0 | Nilai Akhir: 10.0 | Predikat: E | Status: Tidak Lulus
+NIM: 12344 | Nama: joko | Kelas: 1 | Tugas: 100.0 | UTS: 100.0 | UAS: 100.0 | Nilai Akhir: 100.0 | Predikat: A | Status: Lulus
+NIM: 111223 | Nama: prabs | Kelas: 1 | Tugas: 10.0 | UTS: 10.0 | UAS: 10.0 | Nilai Akhir: 10.0 | Predikat: E | Status: Tidak Lulus

@@ -186,7 +186,7 @@ def simpan_txt():
     except OSError as e:
         print(f"Gagal menyimpan file: {e}")
 
-def muat_txt():
+def muat_file():
     nama_file = input("Nama file untuk dimuat (cth: nilai.txt): ").strip()
     if not nama_file:
         print("Nama file tidak boleh kosong.")
@@ -263,10 +263,11 @@ def muat_txt():
 # ===== MENU ===== bagian satria
 def tampil_menu():
     print("\n===== MENU UTAMA =====")
-    print("1. Tambah data      5. Urut nama")
-    print("2. Tampilkan data   6. Cari data")
-    print("3. Statistik kelas  7. Simpan file txt")
-    print("4. Peringkat kelas  0. Keluar")
+    print("1. Tambah data       2. Tampilkan data")
+    print("3. Statistik kelas   4. Peringkat kelas")
+    print("5. Urut nama         6. Cari data")
+    print("7. Simpan file txt   8. Muat file txt")
+    print("0. Keluar")
 
 def menu():
     while True:
@@ -287,6 +288,8 @@ def menu():
             cari_data()
         elif pilihan == "7":
             simpan_txt()
+        elif pilihan == "8":
+            muat_file()
         elif pilihan == "0":
             print("Terima kasih, program selesai.")
             break
