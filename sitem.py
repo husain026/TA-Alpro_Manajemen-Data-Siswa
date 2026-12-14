@@ -165,7 +165,7 @@ def cari_data():
     print("\n===== HASIL PENCARIAN =====")
     tampilkan_data(ketemu)
 
-# ===== EKSPOR txt ===== risky pler
+# ===== EKSPOR txt ===== rizky 
 def simpan_txt():
     if not data_siswa:
         print("Belum ada data untuk disimpan.")
